@@ -6,6 +6,10 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [0.4.162] — 2026-12-02 · 版本记录状态更正
+
+- 版本索引（VERSIONS）的 npm 发布状态按 registry 重新核对：已发布版本标注「已发」，未发布项改为「以 registry 为准」（不再写会过期的「未发布」）
+
 ## [0.4.161] — 2026-12-01
 
 - 告警信息补充会话标识（去除前缀后取短标识，便于定位）
