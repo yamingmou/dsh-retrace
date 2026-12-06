@@ -17,7 +17,7 @@
 | 集合 | 来源 | 本仓处理 | 位置 |
 |---|---|---|---|
 | 事件 `type` 词表 | 上游运行时（随版本新增） | 并集已知类型 + 校验副本按 `ignorable` 处理（未知类型不崩） | `lib/index.js:509-521` |
-| provider / model 名 | 上游/用户配置 | 原样透传，不做准入清单穷尽 | `lib/marker-carrier.js`、`lib/adapter/dsh-writer.js` |
+| provider / model 名 | 上游/用户配置 | 原样透传，不做枚举穷尽 | `lib/marker-carrier.js`、`lib/adapter/dsh-writer.js` |
 | 归档过滤枚举 `archivedFilter` | 宿主客户端（宿主自己 `assertNever`） | **本仓不镜像、不穷尽**（出现即红，防把宿主枚举抄成自己的闭集） | 不在本仓；宿主侧 `dsh-client-ui-workspace/lib/client.js:356-364` |
 
 ## 判定要点（可机检）
