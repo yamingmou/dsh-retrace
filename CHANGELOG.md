@@ -6,6 +6,10 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [0.4.175] — 2026-12-19
+
+- 修复：依赖下限提升到 `dsh-log-contract >= 0.3.55`（旧版 0.3.49 在 0.3.0-rc.3 上会因静态导入失败导致整包加载失败）
+
 ## [0.4.174] — 2026-12-19
 
 - 兼容：声明与依赖范围放宽到支持 DeepSeek Harness **0.3.0-rc.3**（DSH NEXT 2.0.29-next）
