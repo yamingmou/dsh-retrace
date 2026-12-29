@@ -11,3 +11,6 @@ reviews/*.json
 reports/
 
 reviews/
+
+# local pnpm content-addressable store
+.pnpm-store/

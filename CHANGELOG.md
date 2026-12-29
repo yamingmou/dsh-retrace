@@ -6,6 +6,12 @@ condensed to what a user of the plugin can observe.
 
 ---
 
+## [0.4.176] — 2026-12-30
+
+- 兼容：宿主声明范围扩展至 DeepSeek Harness **0.4.x（0.4.0-rc.2 起）**（`>=0.1.7-rc.2 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0`），修复 0.4 版本门槛拒绝加载插件的问题
+- 兼容：适配 0.4 Chat 正文宽度变量收紧——撤回/编辑标记行不再依赖无 fallback 的 `--dsh-chat-content-width`，改为 `max-width:100%`
+- 兼容：本地开发依赖统一到宿主 0.4.0-rc.2 代际（`pnpm-workspace.yaml` overrides），便于在 0.4 宿主上回归
+
 ## [0.4.175] — 2026-12-19
 
 - 修复：依赖下限提升到 `dsh-log-contract >= 0.3.55`（旧版 0.3.49 在 0.3.0-rc.3 上会因静态导入失败导致整包加载失败）
