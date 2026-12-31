@@ -35,7 +35,7 @@ it cannot dirty the log, and new markers create **no token-meter pairing debt**
 
 > Versions: [VERSIONS.md](./VERSIONS.md)
 
-> **0.4.175 is the current release** — install/pin `0.4.175` (the **GitHub Release is out; the npm package is still pending** — the latest npm version is `0.4.139`; see [VERSIONS.md](./VERSIONS.md)). The `dsh-retrace@0.4.175` examples below apply to this release.
+> **0.4.176 is the current release** — install/pin `0.4.176` (the **GitHub Release is out; the npm package is still pending** — the latest npm version is `0.4.139`; see [VERSIONS.md](./VERSIONS.md)). The `dsh-retrace@0.4.176` examples below apply to this release.
 
 ## ⚡ One-minute install
 
@@ -153,7 +153,7 @@ The same result with plain file edits and `pnpm` — exactly the steps
    ```json
    {
      "dependencies": {
-       "dsh-retrace": "^0.4.175"
+       "dsh-retrace": "^0.4.176"
      },
      "dsh": {
        "profile": {
@@ -221,8 +221,9 @@ The dynamic host registers the same operations behind the package-private
 
 - DeepSeek Harness providing the peer packages listed in `package.json`
   (`@deepseek-ai/dsh-session`, `@deepseek-ai/dsh-client-*`, `cordis`, `react` — the
-  build baseline is the `0.1.7-rc.2` generation; the declared range also accepts the
-  `0.2.x` line and the `0.3.x` line (incl. `0.3.0-rc.3`): `>=0.1.7-rc.2 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`).
+  build baseline is the `0.1.7-rc.2` generation; the declared range accepts the
+  0.1–0.3 lines from `0.1.7-rc.2`, and the 0.4.x line from `0.4.0-rc.2`:
+  `>=0.1.7-rc.2 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0`).
 - `dsh-log-contract >= 0.3.55` (installed automatically as a dependency).
 - The plugin declares the host capabilities it needs via `inject`
   (`sessions`, `agents`, `webServer`, `fs`, `subprocess`, `sandboxPolicy`, `jobs`).
@@ -354,7 +355,7 @@ Historical details and exact error strings live in [CHANGELOG.md](./CHANGELOG.md
 ### Upgrading
 
 ```bash
-dsh plugin --profile desktop add dsh-retrace@0.4.175
+dsh plugin --profile desktop add dsh-retrace@0.4.176
 # then restart DSH — plugins are not hot-reloaded
 ```
 
@@ -378,8 +379,8 @@ whole tree down, so recover first and diagnose second:
 
 ### Pinning
 
-Pin an exact plugin version (`dsh-retrace@0.4.175`) and let `dsh-log-contract` resolve to
-`>=0.3.18`. Do not rely on `^0.4` across a host upgrade: compatibility here is decided by
+Pin an exact plugin version (`dsh-retrace@0.4.176`) and let `dsh-log-contract` resolve to
+`>=0.3.55`. Do not rely on `^0.4` across a host upgrade: compatibility here is decided by
 the **host surface**, not by semver alone.
 
 ---
@@ -389,7 +390,7 @@ the **host surface**, not by semver alone.
 | Item | Declaration |
 |---|---|
 | **Node.js** | `>=20.0.0` (see `package.json#engines`) |
-| **DSH** | `>=0.1.5 <0.3.0` (see `package.json#dsh.compatibility`); desktop and web modes supported |
+| **DSH** | `>=0.1.7-rc.2 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0` (see `package.json#dsh.compatibility`); desktop and web modes supported |
 | **Runtime files** | All files needed at runtime are **committed** in this repository and declared in `package.json#files` (`lib/**`, `cordis.patch.yml`, `README*.md`, `HUMANS.txt`, `LICENSE`) |
 | **Build output** | Build output is committed (`lib/client.bundle.js`, `lib/dynamic-client.js`, `lib/dynamic-host.js`) and reproducible in-repo: `pnpm i && pnpm build` (`scripts/generate-dynamic.mjs`, `scripts/build-client.mjs`) |
 | **Runtime dependencies** | `dsh-log-contract` (log-contract validation), `zod` (argument validation). No post-install scripts, no network access, no additional code download |

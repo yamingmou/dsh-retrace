@@ -30,7 +30,7 @@
 
 > 版本索引：[VERSIONS.md](./VERSIONS.md)
 
-> **0.4.175 为当前版本**——安装/固定请用 `0.4.175`（**GitHub Release 已发，npm 待发**；npm 最新可安装版本仍为 `0.4.139`，见 [VERSIONS.md](./VERSIONS.md)）；下文的 `dsh-retrace@0.4.175` 示例适用于该版本。
+> **0.4.176 为当前版本**——安装/固定请用 `0.4.176`（**GitHub Release 已发，npm 待发**；npm 最新可安装版本仍为 `0.4.139`，见 [VERSIONS.md](./VERSIONS.md)）；下文的 `dsh-retrace@0.4.176` 示例适用于该版本。
 
 ## ⚡ 一分钟安装
 
@@ -137,7 +137,7 @@ dsh plugin --profile <name> add dsh-retrace
    ```json
    {
      "dependencies": {
-       "dsh-retrace": "^0.4.175"
+       "dsh-retrace": "^0.4.176"
      },
      "dsh": {
        "profile": {
@@ -199,8 +199,8 @@ Client 半区会依据包内 `dsh.client` 元数据被自动打包进 Web 客户
 
 - DeepSeek Harness 需提供 `package.json` 里声明的 peer 包
   （`@deepseek-ai/dsh-session`、`@deepseek-ai/dsh-client-*`、`cordis`、`react` ——
-  构建基线是 `0.1.7-rc.2` 这一代内核，声明范围同时接受 `0.2.x` 线与 `0.3.x` 线（含 `0.3.0-rc.3`）：
-  `>=0.1.7-rc.2 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`）。
+  构建基线是 `0.1.7-rc.2` 这一代内核，声明范围接受 `0.1.7-rc.2` 起的 0.1–0.3 线，以及 `0.4.0-rc.2` 起的 0.4.x 线：
+  `>=0.1.7-rc.2 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0`）。
 - `dsh-log-contract >= 0.3.55`（作为依赖自动安装）。
 - 插件通过 `inject` 声明所需宿主能力
   （`sessions`、`agents`、`webServer`、`fs`、`subprocess`、`sandboxPolicy`、`jobs`）。
@@ -315,7 +315,7 @@ Client 半区会依据包内 `dsh.client` 元数据被自动打包进 Web 客户
 ### 升级
 
 ```bash
-dsh plugin --profile desktop add dsh-retrace@0.4.175
+dsh plugin --profile desktop add dsh-retrace@0.4.176
 # 然后重启 DSH —— 插件不会热重载
 ```
 
@@ -334,7 +334,7 @@ dsh plugin --profile desktop add dsh-retrace@0.4.175
 
 ### 版本固定建议
 
-请固定到确切版本（`dsh-retrace@0.4.175`），并让 `dsh-log-contract` 解析到 `>=0.3.18`。
+请固定到确切版本（`dsh-retrace@0.4.176`），并让 `dsh-log-contract` 解析到 `>=0.3.55`。
 **不要在跨宿主升级时依赖 `^0.4` 这种范围**：这里的兼容性由**宿主的面**决定，光看 semver 不够。
 
 ---
@@ -480,7 +480,7 @@ retrace lineage <session>                      # 会话 parent 链谱系
 | 项 | 声明 |
 |---|---|
 | **Node.js** | `>=20.0.0`（见 `package.json#engines`） |
-| **DSH** | `>=0.1.5 <0.3.0`（见 `package.json#dsh.compatibility`；桌面与 Web 两种模式均支持） |
+| **DSH** | `>=0.1.7-rc.2 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0`（见 `package.json#dsh.compatibility`；桌面与 Web 两种模式均支持） |
 | **运行所需文件** | 运行时所需文件**全部随仓库提交**并在 `package.json#files` 声明（`lib/**`、`cordis.patch.yml`、README 等） |
 | **构建产物** | 运行所需构建产物**随包提交**（`lib/client.bundle.js`、`lib/dynamic-client.js`、`lib/dynamic-host.js`）；仓库内可复现：`pnpm i && pnpm build`（生成器 `scripts/generate-dynamic.mjs`、`scripts/build-client.mjs`） |
 | **运行时依赖** | `dsh-log-contract`（日志契约校验）、`zod`（参数校验）；**不联网、不下载额外代码** |
