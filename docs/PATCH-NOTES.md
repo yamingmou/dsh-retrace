@@ -24,7 +24,7 @@ be the drift check instead of a manual review.
 
 ## target
 - package: `dsh-retrace`
-- version: `0.4.176`
+- version: `0.4.181`
 - host: `>=0.1.7-rc.2 <0.4.0-0 || >=0.4.0-rc.2 <0.5.0-0` (mirrors `dsh.compatibility.dsh`)
 
 ## changes
